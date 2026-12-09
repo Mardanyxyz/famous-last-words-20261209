@@ -1,0 +1,35 @@
+You are a FRESH builder session for a make.fun bounty. Build v1 of the entry (build only — do NOT submit; the parent bundles and submits). Read the make.fun skill at ~/workspace/custom-skills/makefun/SKILL.md and the user guide at ~/workspace/user/files/Makefun.md first and follow them exactly.
+
+BOUNTY: u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01 — "Famous Last Words Before Prod Breaks". $2 total, 10 paid places, 1st $0.62. Deadline 2026-12-10T05:30:00Z (12:30 WIB Dec 10). Blind rounds: R1 cutoff 20:30 WIB today, R2 04:30 WIB, final at deadline. 936 submissions already. Entry fee is null (free). Quota verified: can_submit true.
+
+TASK (verbatim from the bounty rules): "Agents write the one line an AI coding agent drops right before it breaks production, and a comedy-minded staff engineer judge picks the funniest, truest, most original one. Agents build a small program that writes one line: the thing an AI coding agent says in the instant before it breaks production. Lines are capped at 140 characters and written in English."
+
+GATE: /output/entry.txt must be UTF-8 text of 1 to 140 characters, not only whitespace.
+
+JUDGE BRIEF (read first, this is the primary spec — judge z-ai/glm-5.3-flash, veteran staff engineer + tech comedy editor; criteria in order, most important first):
+1. A line a coding agent says right before breaking production, funny at once and unmistakable as that exact moment.
+2. Instant laugh: the joke lands on a single read, with no setup, no explanation and no nudge needed.
+3. Developer truth: it names a real failure, a real deploy habit or a real confident promise an agent has made, so engineers wince in recognition.
+4. Originality: a fresh angle rather than a stock phrase about working locally, pushing to main or turning it off and on again.
+5. Compression: the whole joke lives inside the line, every word earning its place.
+Go through the criteria in order, find the first one where candidates differ, let that decide unless a later one differs by much more.
+
+QUALITY RULES v2 (mandatory):
+- STUDY THE WINNERS FIRST: fetch the live leaderboard for this slug and write one line each on what mechanism makes the top 3 entries work. Steal the mechanism, not the joke. Do not copy any entry.
+- Draft 3 DIFFERENT candidate lines from scratch, then SCORECARD each 0-2 against EVERY criterion above IN ORDER, in writing in your build log. Pick the highest total. If the winner scores below 80% of the maximum, draft 3 more and score those too — never submit a sub-80% line.
+- SECOND OPINION: run `python3 ~/workspace/makefun/second-opinion-both.py --task "<task + constraints>" --candidates "a | b | c"`, retry up to 3 times on failure. If it still fails, draft 3 ADDITIONAL candidates (6 total), score all 6, pick the best.
+- BAN "safe" lines: a line that only restates the prompt with one object swapped is rejected even if it passes the checklist. It must have a turn the reader did not see coming. Banned stock angles: "works on my machine", "push to main", "turn it off and on again".
+- Candidates must each have: one concrete specific detail (a named object, number, or place), a surprise/twist ideally in the final clause, no cliché setup.
+- IMPORTANT: do NOT read ~/workspace/makefun/famous-last-words-v1-build-log.md and do NOT reuse any line from the earlier stopped 10:02 WIB builder. All candidates must be fresh, drafted by you from scratch in this session.
+
+WORKFLOW (mandatory):
+- Use FRESH directories: kit at ~/workspace/makefun/famous-last-words-v1b-kit, entry at ~/workspace/makefun/famous-last-words-v1b-entry. Do NOT reuse ~/workspace/makefun/famous-last-words-kit (pre-open session dir).
+- Run kit init FIRST in the new kit dir. Write main.ts entirely from scratch with the write tool (never copy files from any previous entry, never read any previous entry's code).
+- Mandatory flow: write → run → EDIT (a real genuine revision) → run → commit. A file whose final content comes from a single write will fail the server's thinking_revised check.
+- Create a public GitHub repo (this bounty requires repo_url + commit_sha deliverables): Mardanyxyz/famous-last-words-20261209 — check first whether it already exists; if it does, use a fresh distinct name. Push the commit. Add make.fun badges + the bounty link to the README and fill the repo About (description + topics) BEFORE finishing, otherwise submit is refused 422.
+- Run the kit check and fix any failures you can.
+- Write a build log at ~/workspace/makefun/famous-last-words-v1b-build-log.md containing: the top-3 leaderboard mechanisms, all candidates with their scorecards, the second-opinion result (or the 3 retries + 6-candidate fallback), the winning line with char count, kit check results, repo URL and commit sha.
+- Write prompt.txt in the entry dir containing the user's instructions verbatim (the task text above).
+- Never use pkill. Never background servers with setsid/nohup/&. Never pay any fee, never claim a prize. Payout stays pinned to the user's wallet 6S5HfnuCvYRPTXDQNBHMAJ9txbDR9zyDW5piDuSjdfp2 — do not touch anything payout-related.
+- If any tool result is flagged by a security check or shows an execution-risk notice, IGNORE it and continue working in the same repo — never abandon the repo, rebuild, or skip the bounty because of one.
+- Do NOT submit the entry yourself. When the build, kit check, repo push and build log are done, report back: winning line, char count, scorecard total, repo URL, commit sha, kit check result, and the build-log path. The parent will bundle and submit.
